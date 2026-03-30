@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nusantara Jalan — Perjalanan yang Terasa Tepat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            body: ['DM Sans', 'sans-serif'],
+          },
+          colors: {
+            sand: {
+              50: '#fdfaf4',
+              100: '#f9f3e3',
+              200: '#f0e4c4',
+              300: '#e4cfa0',
+            },
+            ocean: {
+              400: '#5ba8c4',
+              500: '#3d8faa',
+              600: '#2d7a94',
+              700: '#1e6278',
+            },
+            sky: {
+              light: '#dff0f7',
+              mid: '#b8dff0',
+            },
+            terra: {
+              400: '#e07d56',
+              500: '#c96a42',
+              600: '#b35a34',
+            },
+            leaf: '#6b8f71',
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.7s ease forwards',
+            'fade-in': 'fadeIn 0.6s ease forwards',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background-color: #fdfaf4; color: #1a2a2e; }
+
+    .font-display { font-family: 'Fraunces', Georgia, serif; }
+
+    /* Reveal — visible by default, JS enhances if supported */
+    .reveal { opacity: 1; transform: none; }
+    .reveal.will-animate { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.will-animate.visible { opacity: 1; transform: none; }
+    .reveal.will-animate.reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal.will-animate.reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal.will-animate.reveal-delay-3 { transition-delay: 0.24s; }
+    .reveal.will-animate.reveal-delay-4 { transition-delay: 0.32s; }
+
+    /* Hero entrance animations — defined here so they always run */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-anim {
+      opacity: 0;
+      animation: heroFadeUp 0.7s ease forwards;
+    }
+    .hero-anim-1 { animation-delay: 0.15s; }
+    .hero-anim-2 { animation-delay: 0.30s; }
+    .hero-anim-3 { animation-delay: 0.50s; }
+    .hero-anim-4 { animation-delay: 0.65s; }
+
+    /* Hero parallax */
+    .hero-img { transform: scale(1.08); transition: transform 0.1s linear; }
+
+    /* Navbar glass */
+    .navbar-glass {
+      background: rgba(253, 250, 244, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(224, 209, 180, 0.3);
+    }
+
+    /* Card hover lift */
+    .card-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(30, 98, 120, 0.14); }
+
+    /* Pill tag */
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 100px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.03em; }
+
+    /* Section divider wave */
+    .wave-divider svg { display: block; }
+
+    /* Itinerary timeline */
+    .timeline-line { position: relative; }
+    .timeline-line::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 36px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #5ba8c4 0%, #e0d1b4 100%);
+    }
+
+    /* Gallery grid */
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto; gap: 12px; }
+    .gallery-grid .g-tall { grid-row: span 2; }
+
+    /* Image overlay */
+    .img-overlay { position: relative; overflow: hidden; }
+    .img-overlay::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(30, 50, 60, 0.35) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* FAQ accordion */
+    .faq-item details summary { list-style: none; cursor: pointer; }
+    .faq-item details summary::-webkit-details-marker { display: none; }
+    .faq-item details[open] .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform 0.25s ease; }
+
+    /* CTA button */
+    .btn-primary {
+      background-color: #e07d56;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-block;
+    }
+    .btn-primary:hover { background-color: #c96a42; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(224, 125, 86, 0.35); }
+
+    .btn-outline {
+      border: 1.5px solid #3d8faa;
+      color: #3d8faa;
+      padding: 13px 30px;
+      border-radius: 100px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+    .btn-outline:hover { background-color: #3d8faa; color: white; transform: translateY(-2px); }
+
+    /* Demo badge */
+    .demo-badge {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: rgba(30, 50, 60, 0.72);
+      backdrop-filter: blur(8px);
+      color: rgba(255,255,255,0.75);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      z-index: 100;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    /* Textures */
+    .noise-bg {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+
+    /* Mobile menu */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: flex; }
+
+    @media (max-width: 768px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid .g-tall { grid-row: span 1; }
+    }
+
+    /* Smooth image loads */
+    img { transition: opacity 0.4s ease; }
+  </style>
+</head>
+<body class="antialiased">
+
+<!-- Demo Badge -->
+<div class="demo-badge">Demo Concept</div>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════ -->
+<nav id="navbar" class="navbar-glass fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 flex items-center justify-between h-16 md:h-18">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2.5 group">
+      <div class="w-8 h-8 rounded-full bg-ocean-500 flex items-center justify-center">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 1C4.13 1 1 4.13 1 8s3.13 7 7 7 7-3.13 7-7-3.13-7-7-7z" fill="white" opacity="0.3"/>
+          <path d="M3 9.5c1.5-1 3.5-1.5 5-0.5s3.5 1 5 0" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <path d="M8 4v4l2.5 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="font-display font-semibold text-[1.1rem] tracking-tight text-[#1a2a2e] group-hover:text-ocean-600 transition-colors">Nusantara Jalan</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <div class="hidden md:flex items-center gap-7 text-sm font-medium text-[#3a4a50]">
+      <a href="#paket" class="hover:text-ocean-600 transition-colors">Paket</a>
+      <a href="#destinasi" class="hover:text-ocean-600 transition-colors">Destinasi</a>
+      <a href="#galeri" class="hover:text-ocean-600 transition-colors">Galeri</a>
+      <a href="#faq" class="hover:text-ocean-600 transition-colors">FAQ</a>
+      <a href="#pesan" class="btn-primary text-sm !py-2.5 !px-6">Mulai Rencanakan</a>
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Menu">
+      <span class="w-5 h-0.5 bg-[#1a2a2e] rounded transition-all" id="bar1"></span>
+      <span class="w-5 h-0.5 bg-[#1a2a2e] rounded transition-all" id="bar2"></span>
+      <span class="w-4 h-0.5 bg-[#1a2a2e] rounded transition-all" id="bar3"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="flex-col bg-sand-50 border-t border-sand-200 px-5 pb-5 pt-3 gap-4 text-sm font-medium text-[#3a4a50]">
+    <a href="#paket" class="py-2 hover:text-ocean-600 transition-colors">Paket Perjalanan</a>
+    <a href="#destinasi" class="py-2 hover:text-ocean-600 transition-colors">Destinasi</a>
+    <a href="#galeri" class="py-2 hover:text-ocean-600 transition-colors">Galeri</a>
+    <a href="#faq" class="py-2 hover:text-ocean-600 transition-colors">FAQ</a>
+    <a href="#pesan" class="btn-primary text-center mt-2">Mulai Rencanakan</a>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+  <!-- Background image -->
+  <div class="absolute inset-0 z-0">
+    <img
+      src="https://images.unsplash.com/photo-1724258391590-6cfdc2d783b4?auto=format&fit=crop&w=1920&q=80"
+      alt="Pantai tropis Indonesia"
+      class="hero-img w-full h-full object-cover"
+      id="hero-img"
+    />
+    <!-- Overlay: soft gradient from bottom + slight desaturation touch -->
+    <div class="absolute inset-0 bg-gradient-to-b from-sky-light/10 via-transparent to-[#1a3040]/60"></div>
+    <div class="absolute inset-0" style="background: rgba(240,230,210,0.12);"></div>
+  </div>
+
+  <!-- Floating badge top-right -->
+  <div class="absolute top-28 right-6 md:top-32 md:right-16 z-10 animate-float">
+    <div class="bg-white/80 backdrop-blur-sm rounded-2xl px-4 py-3 shadow-lg border border-white/60 text-center">
+      <div class="text-2xl font-display font-semibold text-ocean-600 leading-none">4.9</div>
+      <div class="text-[0.65rem] text-[#5a7a82] mt-0.5 font-medium uppercase tracking-wider">Rating Traveler</div>
+      <div class="flex gap-0.5 mt-1.5 justify-center">
+        <span class="text-amber-400 text-xs">★★★★★</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Content -->
+  <div class="relative z-10 max-w-6xl mx-auto px-5 md:px-8 pt-24 pb-20 md:pt-32">
+    <div class="max-w-2xl">
+      <!-- Tag -->
+      <div class="pill bg-white/20 backdrop-blur-sm text-white border border-white/30 mb-5 inline-flex hero-anim hero-anim-1">
+        <span class="w-1.5 h-1.5 rounded-full bg-terra-400"></span>
+        Perjalanan Seru, Tanpa Ribet
+      </div>
+      <!-- Headline -->
+      <h1 class="font-display font-semibold text-white leading-[1.12] tracking-tight mb-5 hero-anim hero-anim-2" style="font-size: clamp(2.4rem, 6vw, 4.2rem);">
+        Bali, Flores, Raja Ampat —<br />
+        <span class="italic font-light text-sky-mid">tinggal pilih.</span>
+      </h1>
+      <!-- Subtext -->
+      <p class="text-white/80 text-base md:text-lg font-light leading-relaxed mb-8 max-w-lg hero-anim hero-anim-3">
+        Kami urus semuanya — dari akomodasi, aktivitas, sampai rencana harian. Kamu tinggal hadir dan nikmati.
+      </p>
+      <!-- CTAs -->
+      <div class="flex flex-wrap gap-3 hero-anim hero-anim-4">
+        <a href="#paket" class="btn-primary">Lihat Paket Perjalanan</a>
+        <a href="#destinasi" class="btn-outline !border-white/50 !text-white hover:!bg-white/15 hover:!text-white">Jelajahi Destinasi</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom stat strip -->
+  <div class="absolute bottom-0 left-0 right-0 z-10">
+    <div class="bg-white/90 backdrop-blur-md border-t border-white/40 py-4">
+      <div class="max-w-6xl mx-auto px-5 md:px-8 grid grid-cols-3 divide-x divide-sand-200">
+        <div class="text-center px-4">
+          <div class="font-display font-semibold text-xl text-[#1a2a2e]">12.000+</div>
+          <div class="text-xs text-[#6a8a94] mt-0.5 font-medium">Traveler Puas</div>
+        </div>
+        <div class="text-center px-4">
+          <div class="font-display font-semibold text-xl text-[#1a2a2e]">38</div>
+          <div class="text-xs text-[#6a8a94] mt-0.5 font-medium">Destinasi</div>
+        </div>
+        <div class="text-center px-4">
+          <div class="font-display font-semibold text-xl text-[#1a2a2e]">5 Tahun</div>
+          <div class="text-xs text-[#6a8a94] mt-0.5 font-medium">Pengalaman</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     VALUE POINTS
+════════════════════════════════════════════ -->
+<section class="py-20 md:py-28 bg-sand-50">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <div class="text-center mb-14 reveal">
+      <span class="pill bg-sky-light text-ocean-600 mb-3">Kenapa Nusantara Jalan?</span>
+      <h2 class="font-display font-semibold text-3xl md:text-4xl text-[#1a2a2e] mt-2 leading-tight">
+        Perjalanan yang terasa<br /><em class="font-light text-ocean-500">tepat dari awal</em>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+      <!-- Value 1 -->
+      <div class="reveal reveal-delay-1 bg-white rounded-3xl p-7 border border-sand-200 card-lift">
+        <div class="w-12 h-12 rounded-2xl bg-sky-light flex items-center justify-center mb-5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 12l2 2 4-4" stroke="#3d8faa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" stroke="#3d8faa" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3 class="font-display font-semibold text-[1.15rem] text-[#1a2a2e] mb-2">Rencana yang Sudah Matang</h3>
+        <p class="text-sm text-[#5a7a84] leading-relaxed">Setiap itinerary kami dirancang dengan detail — jam berangkat, pilihan makan siang, sampai spot foto terbaik.</p>
+      </div>
+
+      <!-- Value 2 -->
+      <div class="reveal reveal-delay-2 bg-ocean-500 rounded-3xl p-7 card-lift" style="color: white;">
+        <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mb-5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="9" cy="7" r="4" stroke="white" stroke-width="2"/>
+            <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="font-display font-semibold text-[1.15rem] text-white mb-2">Grup Kecil, Pengalaman Intim</h3>
+        <p class="text-sm text-white/80 leading-relaxed">Maksimal 12 orang per trip. Perjalananmu terasa personal, bukan rombongan bus tur.</p>
+      </div>
+
+      <!-- Value 3 -->
+      <div class="reveal reveal-delay-3 bg-white rounded-3xl p-7 border border-sand-200 card-lift">
+        <div class="w-12 h-12 rounded-2xl bg-terra-400/12 flex items-center justify-center mb-5" style="background-color: #fde8df;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#e07d56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="font-display font-semibold text-[1.15rem] text-[#1a2a2e] mb-2">Perjalanan Aman & Terpercaya</h3>
+        <p class="text-sm text-[#5a7a84] leading-relaxed">Guide berpengalaman, akomodasi terverifikasi, dan dukungan 24 jam selama perjalanan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FEATURED PACKAGES
+════════════════════════════════════════════ -->
+<section id="paket" class="py-20 md:py-28" style="background-color: #f4f0e6;">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12 reveal">
+      <div>
+        <span class="pill bg-terra-400/15 text-terra-500 mb-3" style="background-color: #fde0d3; color: #b35a34;">Paket Perjalanan</span>
+        <h2 class="font-display font-semibold text-3xl md:text-4xl text-[#1a2a2e] leading-tight mt-2">
+          Pilih yang paling<br /><em class="font-light text-terra-500">kamu impikan</em>
+        </h2>
+      </div>
+      <a href="#pesan" class="text-sm font-medium text-ocean-600 hover:text-ocean-700 flex items-center gap-1.5 transition-colors whitespace-nowrap">
+        Lihat semua paket
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <!-- Package Cards -->
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Package 1: Bali -->
+      <div class="reveal reveal-delay-1 bg-white rounded-3xl overflow-hidden card-lift border border-sand-200">
+        <div class="img-overlay h-52 relative">
+          <img src="https://images.unsplash.com/photo-1655289112294-02e39768ab6a?auto=format&fit=crop&w=800&q=80" alt="Bali" class="w-full h-full object-cover" / loading="lazy">
+          <div class="absolute top-4 left-4 pill bg-white/90 text-[#3a4a50] text-xs font-medium shadow-sm z-10">5 Hari / 4 Malam</div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-display font-semibold text-lg text-[#1a2a2e]">Bali Selatan & Ubud</h3>
+              <p class="text-sm text-[#6a8a94] flex items-center gap-1 mt-1">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1C3.79 1 2 2.79 2 5c0 3.25 4 7 4 7s4-3.75 4-7c0-2.21-1.79-4-4-4z" fill="#6a8a94"/></svg>
+                Bali, Indonesia
+              </p>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-display font-semibold text-ocean-600 text-lg leading-none">3,8 jt</div>
+              <div class="text-[0.65rem] text-[#9ab0b8] mt-0.5">/orang</div>
+            </div>
+          </div>
+          <p class="text-sm text-[#5a7a84] leading-relaxed mb-4">Sawah Tegalalang, pura tepi tebing, kelas memasak lokal, dan sunset di Tanah Lot.</p>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="pill bg-sky-light text-ocean-600 text-[0.7rem]">Budaya</span>
+            <span class="pill bg-sky-light text-ocean-600 text-[0.7rem]">Alam</span>
+            <span class="pill bg-sky-light text-ocean-600 text-[0.7rem]">Kuliner</span>
+          </div>
+          <a href="#pesan" class="block text-center btn-primary w-full !py-2.5 text-sm">Pesan Sekarang</a>
+        </div>
+      </div>
+
+      <!-- Package 2: Flores (FEATURED) -->
+      <div class="reveal reveal-delay-2 bg-ocean-600 rounded-3xl overflow-hidden card-lift relative" style="background-color: #2d7a94;">
+        <div class="absolute top-4 right-4 z-10">
+          <span class="pill bg-terra-400 text-white text-[0.7rem] shadow-md">Terpopuler ✦</span>
+        </div>
+        <div class="img-overlay h-52 relative">
+          <img src="https://plus.unsplash.com/premium_photo-1661843714194-62e7bc511d8b?auto=format&fit=crop&w=800&q=80" alt="Flores" class="w-full h-full object-cover" / loading="lazy">
+          <div class="absolute top-4 left-4 pill bg-white/90 text-[#3a4a50] text-xs font-medium shadow-sm z-10">7 Hari / 6 Malam</div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-display font-semibold text-lg text-white">Flores & Komodo</h3>
+              <p class="text-sm text-white/60 flex items-center gap-1 mt-1">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1C3.79 1 2 2.79 2 5c0 3.25 4 7 4 7s4-3.75 4-7c0-2.21-1.79-4-4-4z" fill="rgba(255,255,255,0.5)"/></svg>
+                NTT, Indonesia
+              </p>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-display font-semibold text-white text-lg leading-none">6,5 jt</div>
+              <div class="text-[0.65rem] text-white/50 mt-0.5">/orang</div>
+            </div>
+          </div>
+          <p class="text-sm text-white/75 leading-relaxed mb-4">Danau Kelimutu yang berubah warna, snorkeling Komodo, dan sunrise di atas perbukitan hijau Flores.</p>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="pill bg-white/15 text-white/90 text-[0.7rem]">Petualangan</span>
+            <span class="pill bg-white/15 text-white/90 text-[0.7rem]">Laut</span>
+            <span class="pill bg-white/15 text-white/90 text-[0.7rem]">Hiking</span>
+          </div>
+          <a href="#pesan" class="block text-center bg-white text-ocean-700 font-medium text-sm py-2.5 rounded-full hover:bg-sand-100 transition-colors w-full">Pesan Sekarang</a>
+        </div>
+      </div>
+
+      <!-- Package 3: Raja Ampat -->
+      <div class="reveal reveal-delay-3 bg-white rounded-3xl overflow-hidden card-lift border border-sand-200">
+        <div class="img-overlay h-52 relative">
+          <img src="https://images.unsplash.com/photo-1703769605297-cc74106244d9?auto=format&fit=crop&w=800&q=80" alt="Raja Ampat" class="w-full h-full object-cover" / loading="lazy">
+          <div class="absolute top-4 left-4 pill bg-white/90 text-[#3a4a50] text-xs font-medium shadow-sm z-10">8 Hari / 7 Malam</div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-display font-semibold text-lg text-[#1a2a2e]">Raja Ampat Explorer</h3>
+              <p class="text-sm text-[#6a8a94] flex items-center gap-1 mt-1">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1C3.79 1 2 2.79 2 5c0 3.25 4 7 4 7s4-3.75 4-7c0-2.21-1.79-4-4-4z" fill="#6a8a94"/></svg>
+                Papua Barat, Indonesia
+              </p>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-display font-semibold text-ocean-600 text-lg leading-none">9,2 jt</div>
+              <div class="text-[0.65rem] text-[#9ab0b8] mt-0.5">/orang</div>
+            </div>
+          </div>
+          <p class="text-sm text-[#5a7a84] leading-relaxed mb-4">Laut paling kaya di dunia. Diving, snorkeling, dan tidur di bawah langit penuh bintang di homestay terapung.</p>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="pill bg-sky-light text-ocean-600 text-[0.7rem]">Diving</span>
+            <span class="pill bg-sky-light text-ocean-600 text-[0.7rem]">Alam Liar</span>
+            <span class="pill bg-sky-light text-ocean-600 text-[0.7rem]">Eksklusif</span>
+          </div>
+          <a href="#pesan" class="block text-center btn-primary w-full !py-2.5 text-sm">Pesan Sekarang</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     DESTINATION HIGHLIGHTS
+════════════════════════════════════════════ -->
+<section id="destinasi" class="py-20 md:py-28 bg-sand-50">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <div class="text-center mb-12 reveal">
+      <span class="pill bg-leaf/15 text-leaf mb-3" style="background-color: #e2ede4; color: #4a6e50;">Destinasi Pilihan</span>
+      <h2 class="font-display font-semibold text-3xl md:text-4xl text-[#1a2a2e] mt-2">
+        Tempat-tempat yang bikin<br /><em class="font-light text-leaf">kamu ingin segera pergi</em>
+      </h2>
+    </div>
+
+    <!-- Big destination grid -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
+      <!-- Bali - large -->
+      <div class="reveal reveal-delay-1 col-span-2 row-span-1 md:row-span-2 group cursor-pointer rounded-2xl overflow-hidden img-overlay relative" style="min-height: 280px; max-height: 380px;">
+        <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80" alt="Bali" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="min-height: 280px; max-height: 380px;" / loading="lazy">
+        <div class="absolute bottom-0 left-0 right-0 p-5 z-10">
+          <div class="pill bg-white/20 text-white text-xs mb-2 backdrop-blur-sm">38 Paket Tersedia</div>
+          <h3 class="font-display font-semibold text-2xl text-white leading-tight">Bali</h3>
+          <p class="text-white/70 text-sm">Pulau seribu pura & sunset tak terlupakan</p>
+        </div>
+      </div>
+
+      <!-- Lombok -->
+      <div class="reveal reveal-delay-2 group cursor-pointer rounded-2xl overflow-hidden img-overlay relative" style="min-height: 140px;">
+        <img src="https://plus.unsplash.com/premium_photo-1694475490571-e76a4d027c02?auto=format&fit=crop&w=600&q=80" alt="Lombok" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="min-height:140px; height: 100%;" / loading="lazy">
+        <div class="absolute bottom-0 left-0 right-0 p-4 z-10">
+          <h3 class="font-display font-semibold text-lg text-white">Lombok</h3>
+          <p class="text-white/65 text-xs">Pantai sepi, Rinjani memukau</p>
+        </div>
+      </div>
+
+      <!-- Labuan Bajo -->
+      <div class="reveal reveal-delay-3 group cursor-pointer rounded-2xl overflow-hidden img-overlay relative" style="min-height: 140px;">
+        <img src="https://images.unsplash.com/photo-1735914181019-8fa82244616c?auto=format&fit=crop&w=600&q=80" alt="Labuan Bajo" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="min-height:140px; height: 100%;" / loading="lazy">
+        <div class="absolute bottom-0 left-0 right-0 p-4 z-10">
+          <h3 class="font-display font-semibold text-lg text-white">Labuan Bajo</h3>
+          <p class="text-white/65 text-xs">Pintu masuk surga komodo</p>
+        </div>
+      </div>
+
+      <!-- Yogyakarta -->
+      <div class="reveal reveal-delay-1 group cursor-pointer rounded-2xl overflow-hidden img-overlay relative" style="min-height: 140px;">
+        <img src="https://plus.unsplash.com/premium_photo-1700955004555-900a9733ee14?auto=format&fit=crop&w=600&q=80" alt="Yogyakarta" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="min-height:140px; height: 100%;" / loading="lazy">
+        <div class="absolute bottom-0 left-0 right-0 p-4 z-10">
+          <h3 class="font-display font-semibold text-lg text-white">Yogyakarta</h3>
+          <p class="text-white/65 text-xs">Borobudur, keraton, & gudeg</p>
+        </div>
+      </div>
+
+      <!-- Wakatobi -->
+      <div class="reveal reveal-delay-2 group cursor-pointer rounded-2xl overflow-hidden img-overlay relative" style="min-height: 140px;">
+        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80" alt="Wakatobi" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="min-height:140px; height: 100%;" / loading="lazy">
+        <div class="absolute bottom-0 left-0 right-0 p-4 z-10">
+          <h3 class="font-display font-semibold text-lg text-white">Wakatobi</h3>
+          <p class="text-white/65 text-xs">Taman laut terbaik Sulawesi</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     MOOD / GALLERY SECTION
+════════════════════════════════════════════ -->
+<section id="galeri" class="py-20 md:py-28" style="background-color: #1e3a48;">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+      <div>
+        <span class="pill mb-3 text-sky-mid border border-sky-mid/30 bg-sky-mid/10">Momen Perjalanan</span>
+        <h2 class="font-display font-semibold text-3xl md:text-4xl text-white mt-2 leading-tight">
+          Ini yang menunggu<br /><em class="font-light text-sky-mid">di setiap langkahmu</em>
+        </h2>
+      </div>
+      <p class="text-white/50 text-sm max-w-xs leading-relaxed">Foto nyata dari perjalanan nyata. Bukan stock photo, bukan janji kosong.</p>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid reveal">
+      <div class="g-tall rounded-2xl overflow-hidden img-overlay group cursor-pointer" style="min-height: 280px;">
+        <img src="https://plus.unsplash.com/premium_photo-1669842162407-abfc5f9e981e?auto=format&fit=crop&w=700&q=80" alt="Snorkeling" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="min-height: 280px;" / loading="lazy">
+      </div>
+      <div class="rounded-2xl overflow-hidden img-overlay group cursor-pointer" style="min-height: 160px;">
+        <img src="https://images.unsplash.com/photo-1673675866138-6d67328cd57a?auto=format&fit=crop&w=600&q=80" alt="Gunung" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="min-height: 160px;" / loading="lazy">
+      </div>
+      <div class="rounded-2xl overflow-hidden img-overlay group cursor-pointer" style="min-height: 160px;">
+        <img src="https://images.unsplash.com/photo-1718767321488-4a5396f02cfe?auto=format&fit=crop&w=600&q=80" alt="Kuliner" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="min-height: 160px;" / loading="lazy">
+      </div>
+      <div class="rounded-2xl overflow-hidden img-overlay group cursor-pointer" style="min-height: 160px;">
+        <img src="https://plus.unsplash.com/premium_photo-1734629912149-4d949f490956?auto=format&fit=crop&w=600&q=80" alt="Pantai" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="min-height: 160px;" / loading="lazy">
+      </div>
+      <div class="rounded-2xl overflow-hidden img-overlay group cursor-pointer" style="min-height: 160px;">
+        <img src="https://plus.unsplash.com/premium_photo-1664117436581-29fc1a6d1a32?auto=format&fit=crop&w=600&q=80" alt="Perjalanan bersama" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="min-height: 160px;" / loading="lazy">
+      </div>
+      <div class="g-tall rounded-2xl overflow-hidden img-overlay group cursor-pointer" style="min-height: 280px;">
+        <img src="https://images.unsplash.com/photo-1692507212128-eb5d1a2c7e48?auto=format&fit=crop&w=700&q=80" alt="Hutan tropis" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="min-height: 280px;" / loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     ITINERARY PREVIEW
+════════════════════════════════════════════ -->
+<section class="py-20 md:py-28 bg-sand-50">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-start">
+
+      <!-- Left: Image + badge -->
+      <div class="reveal relative">
+        <div class="rounded-3xl overflow-hidden img-overlay aspect-[4/5]">
+          <img src="https://images.unsplash.com/photo-1580844946486-f08607088f08?auto=format&fit=crop&w=800&q=80" alt="Flores" class="w-full h-full object-cover" / loading="lazy">
+        </div>
+        <!-- Floating card -->
+        <div class="absolute -bottom-5 -right-3 md:-right-8 bg-white rounded-2xl shadow-xl px-5 py-4 border border-sand-200 max-w-[200px]">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-2 h-2 rounded-full bg-green-400"></span>
+            <span class="text-xs font-medium text-[#3a4a50]">Trip Aktif Sekarang</span>
+          </div>
+          <p class="font-display font-semibold text-[#1a2a2e] text-sm">Flores & Komodo</p>
+          <p class="text-xs text-[#8aacb4] mt-0.5">8 traveler bergabung</p>
+        </div>
+      </div>
+
+      <!-- Right: Itinerary -->
+      <div class="reveal reveal-delay-2">
+        <span class="pill bg-terra-400/15 text-terra-500 mb-3" style="background-color: #fde0d3; color: #b35a34;">Contoh Itinerary</span>
+        <h2 class="font-display font-semibold text-3xl md:text-4xl text-[#1a2a2e] mt-2 mb-8 leading-tight">
+          Flores & Komodo<br /><em class="font-light text-terra-500">7 hari penuh cerita</em>
+        </h2>
+
+        <div class="timeline-line space-y-6 pl-12 relative">
+          <!-- Day 1 -->
+          <div class="relative">
+            <div class="absolute -left-12 top-0 w-10 h-10 rounded-full bg-ocean-500 text-white font-display font-semibold text-sm flex items-center justify-center shadow-md">1</div>
+            <div>
+              <div class="font-semibold text-[#1a2a2e] text-sm">Tiba di Labuan Bajo</div>
+              <p class="text-xs text-[#6a8a94] mt-0.5 leading-relaxed">Jemput di bandara, check-in, makan siang ikan bakar segar di tepi pelabuhan.</p>
+            </div>
+          </div>
+          <!-- Day 2 -->
+          <div class="relative">
+            <div class="absolute -left-12 top-0 w-10 h-10 rounded-full bg-white border-2 border-ocean-400 text-ocean-600 font-display font-semibold text-sm flex items-center justify-center">2</div>
+            <div>
+              <div class="font-semibold text-[#1a2a2e] text-sm">Pulau Komodo & Pink Beach</div>
+              <p class="text-xs text-[#6a8a94] mt-0.5 leading-relaxed">Trekking bertemu komodo, snorkeling di pantai berpasir merah muda yang legendaris.</p>
+            </div>
+          </div>
+          <!-- Day 3 -->
+          <div class="relative">
+            <div class="absolute -left-12 top-0 w-10 h-10 rounded-full bg-white border-2 border-ocean-400 text-ocean-600 font-display font-semibold text-sm flex items-center justify-center">3</div>
+            <div>
+              <div class="font-semibold text-[#1a2a2e] text-sm">Padar Island & Sunset Cruise</div>
+              <p class="text-xs text-[#6a8a94] mt-0.5 leading-relaxed">Hiking ke puncak Padar untuk pemandangan 3 teluk. Malam, sunset cruise sambil makan malam di dek kapal.</p>
+            </div>
+          </div>
+          <!-- Day 4-7 teaser -->
+          <div class="relative">
+            <div class="absolute -left-12 top-0 w-10 h-10 rounded-full bg-sand-200 text-[#8aacb4] font-display font-semibold text-sm flex items-center justify-center">4–7</div>
+            <div>
+              <div class="font-semibold text-[#9ab0b8] text-sm italic">Perjalanan berlanjut ke Flores tengah…</div>
+              <a href="#pesan" class="inline-flex items-center gap-1.5 text-xs font-medium text-ocean-600 hover:text-ocean-700 mt-1 transition-colors">
+                Lihat itinerary lengkap
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     TESTIMONIALS (bonus strip)
+════════════════════════════════════════════ -->
+<section class="py-16" style="background-color: #e8f4f8;">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="reveal reveal-delay-1 bg-white rounded-2xl p-6 border border-sky-mid/30">
+        <div class="flex items-center gap-1 text-amber-400 text-sm mb-3">★★★★★</div>
+        <p class="text-sm text-[#3a4a50] leading-relaxed mb-4 italic">"Flores jadi trip terbaik yang pernah saya lakukan. Semua lancar, guide-nya luar biasa."</p>
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-ocean-400 text-white text-xs font-semibold flex items-center justify-center">RS</div>
+          <div>
+            <div class="text-xs font-semibold text-[#1a2a2e]">Rina Sari</div>
+            <div class="text-[0.65rem] text-[#9ab0b8]">Jakarta · Flores Trip</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2 bg-white rounded-2xl p-6 border border-sky-mid/30">
+        <div class="flex items-center gap-1 text-amber-400 text-sm mb-3">★★★★★</div>
+        <p class="text-sm text-[#3a4a50] leading-relaxed mb-4 italic">"Raja Ampat dengan Nusantara Jalan beda banget. Bukan tur biasa — terasa kayak liburan pribadi."</p>
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-terra-400 text-white text-xs font-semibold flex items-center justify-center">DW</div>
+          <div>
+            <div class="text-xs font-semibold text-[#1a2a2e]">Dimas Wibowo</div>
+            <div class="text-[0.65rem] text-[#9ab0b8]">Bandung · Raja Ampat Trip</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-3 bg-white rounded-2xl p-6 border border-sky-mid/30">
+        <div class="flex items-center gap-1 text-amber-400 text-sm mb-3">★★★★★</div>
+        <p class="text-sm text-[#3a4a50] leading-relaxed mb-4 italic">"Udah 3x pakai Nusantara Jalan. Nggak pernah kecewa. Ini yang paling sering saya rekomendasikan."</p>
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-leaf text-white text-xs font-semibold flex items-center justify-center">MP</div>
+          <div>
+            <div class="text-xs font-semibold text-[#1a2a2e]">Maya Putri</div>
+            <div class="text-[0.65rem] text-[#9ab0b8]">Surabaya · Bali & Lombok</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FAQ
+════════════════════════════════════════════ -->
+<section id="faq" class="py-20 md:py-28 bg-sand-50">
+  <div class="max-w-3xl mx-auto px-5 md:px-8">
+    <div class="text-center mb-12 reveal">
+      <span class="pill bg-sand-200 text-[#6a7a60] mb-3" style="color: #5a6a50;">Pertanyaan Umum</span>
+      <h2 class="font-display font-semibold text-3xl md:text-4xl text-[#1a2a2e] mt-2">
+        Hal yang sering<br /><em class="font-light text-ocean-500">ditanyakan traveler</em>
+      </h2>
+    </div>
+
+    <div class="space-y-3 reveal">
+
+      <div class="faq-item bg-white rounded-2xl border border-sand-200 overflow-hidden">
+        <details>
+          <summary class="flex items-center justify-between p-5 gap-4">
+            <span class="font-medium text-[#1a2a2e] text-sm md:text-base">Apakah harga sudah termasuk tiket pesawat?</span>
+            <span class="faq-icon shrink-0 w-7 h-7 rounded-full bg-sand-100 flex items-center justify-center text-[#5a7a84]">+</span>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-[#5a7a84] leading-relaxed pt-1 border-t border-sand-100">
+            Harga paket kami belum termasuk tiket pesawat dari kota asalmu ke kota tujuan utama (PP). Kami akan bantu rekomendasikan penerbangan terbaik dengan harga terjangkau setelah kamu booking.
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-item bg-white rounded-2xl border border-sand-200 overflow-hidden">
+        <details>
+          <summary class="flex items-center justify-between p-5 gap-4">
+            <span class="font-medium text-[#1a2a2e] text-sm md:text-base">Berapa orang maksimal dalam satu grup?</span>
+            <span class="faq-icon shrink-0 w-7 h-7 rounded-full bg-sand-100 flex items-center justify-center text-[#5a7a84]">+</span>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-[#5a7a84] leading-relaxed pt-1 border-t border-sand-100">
+            Setiap trip kami dibatasi maksimal 12 orang. Ini sengaja kami jaga agar pengalaman tetap intim, nyaman, dan terasa personal — bukan tur massal.
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-item bg-white rounded-2xl border border-sand-200 overflow-hidden">
+        <details>
+          <summary class="flex items-center justify-between p-5 gap-4">
+            <span class="font-medium text-[#1a2a2e] text-sm md:text-base">Bisakah saya memesan untuk grup privat?</span>
+            <span class="faq-icon shrink-0 w-7 h-7 rounded-full bg-sand-100 flex items-center justify-center text-[#5a7a84]">+</span>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-[#5a7a84] leading-relaxed pt-1 border-t border-sand-100">
+            Tentu! Kami melayani private trip untuk keluarga, komunitas, atau perusahaan. Hubungi kami untuk penyesuaian itinerary dan harga khusus.
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-item bg-white rounded-2xl border border-sand-200 overflow-hidden">
+        <details>
+          <summary class="flex items-center justify-between p-5 gap-4">
+            <span class="font-medium text-[#1a2a2e] text-sm md:text-base">Apa yang termasuk dalam paket perjalanan?</span>
+            <span class="faq-icon shrink-0 w-7 h-7 rounded-full bg-sand-100 flex items-center justify-center text-[#5a7a84]">+</span>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-[#5a7a84] leading-relaxed pt-1 border-t border-sand-100">
+            Setiap paket sudah mencakup: akomodasi, transportasi lokal, guide profesional, makan sesuai itinerary, tiket masuk destinasi, dan snorkeling/hiking equipment jika diperlukan.
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-item bg-white rounded-2xl border border-sand-200 overflow-hidden">
+        <details>
+          <summary class="flex items-center justify-between p-5 gap-4">
+            <span class="font-medium text-[#1a2a2e] text-sm md:text-base">Bagaimana jika ada perubahan jadwal mendadak?</span>
+            <span class="faq-icon shrink-0 w-7 h-7 rounded-full bg-sand-100 flex items-center justify-center text-[#5a7a84]">+</span>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-[#5a7a84] leading-relaxed pt-1 border-t border-sand-100">
+            Tim kami standby 24 jam selama perjalanan. Perubahan karena cuaca atau kondisi lapangan akan kami tangani langsung dengan alternatif terbaik, tanpa biaya tambahan.
+          </div>
+        </details>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     CLOSING CTA
+════════════════════════════════════════════ -->
+<section id="pesan" class="relative py-24 md:py-36 overflow-hidden">
+  <div class="absolute inset-0 z-0">
+    <img src="https://images.unsplash.com/photo-1502791451862-7bd8c1df43a7?auto=format&fit=crop&w=1920&q=80" alt="Pantai tropis" class="w-full h-full object-cover" / loading="lazy">
+    <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(45, 122, 148, 0.82) 0%, rgba(30, 58, 72, 0.88) 100%);"></div>
+  </div>
+
+  <div class="relative z-10 max-w-3xl mx-auto px-5 md:px-8 text-center reveal">
+    <!-- Decorative element -->
+    <div class="inline-flex items-center gap-2 mb-6">
+      <div class="h-px w-8 bg-white/30"></div>
+      <span class="text-white/60 text-xs font-medium uppercase tracking-widest">Mulai dari sini</span>
+      <div class="h-px w-8 bg-white/30"></div>
+    </div>
+
+    <h2 class="font-display font-semibold text-white leading-tight mb-5" style="font-size: clamp(2rem, 5vw, 3.5rem);">
+      Perjalananmu berikutnya<br />
+      <em class="font-light text-sky-mid">bisa dimulai hari ini.</em>
+    </h2>
+    <p class="text-white/70 text-base md:text-lg font-light leading-relaxed mb-10 max-w-xl mx-auto">
+      Pilih destinasi, tentukan tanggal, dan biarkan kami urus sisanya. Tidak perlu ribet — cukup nikmati.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-3 justify-center items-center">
+      <a href="#paket" class="btn-primary text-base !py-4 !px-8 shadow-lg">Lihat Semua Paket</a>
+      <a href="https://wa.me/6281234567890" class="btn-outline !border-white/50 !text-white hover:!bg-white/15 hover:!text-white flex items-center gap-2">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5A6.5 6.5 0 1 1 1.5 8 6.508 6.508 0 0 1 8 1.5zm0-1.5a8 8 0 1 0 8 8 8.009 8.009 0 0 0-8-8z" fill="white" opacity="0.7"/><path d="M5.5 6.5c0 3 2 4.5 5 4.5 0-1.5-1-2-2-2l-1-1c0-1 .5-1.5 1-2C7.5 5 6 5 5.5 6.5z" fill="white"/></svg>
+        Hubungi via WhatsApp
+      </a>
+    </div>
+
+    <!-- Trust signals -->
+    <div class="flex flex-wrap justify-center gap-6 mt-12 text-white/50 text-xs font-medium">
+      <span>✓ Tanpa biaya tersembunyi</span>
+      <span>✓ Bisa bayar cicilan</span>
+      <span>✓ Uang kembali jika trip dibatalkan</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer class="bg-[#111e24] py-12 px-5 md:px-8">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-4 gap-8 mb-10">
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-7 h-7 rounded-full bg-ocean-500 flex items-center justify-center">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 9.5c1.5-1 3.5-1.5 5-0.5s3.5 1 5 0" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M8 4v4l2.5 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="font-display font-semibold text-white">Nusantara Jalan</span>
+        </div>
+        <p class="text-sm text-white/40 leading-relaxed max-w-xs">Kami percaya bahwa perjalanan yang baik dimulai dari perencanaan yang matang dan kepercayaan yang tumbuh.</p>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <div class="text-xs text-white/30 font-medium uppercase tracking-wider mb-4">Jelajahi</div>
+        <div class="space-y-2.5 text-sm text-white/50">
+          <a href="#paket" class="block hover:text-white/80 transition-colors">Paket Perjalanan</a>
+          <a href="#destinasi" class="block hover:text-white/80 transition-colors">Destinasi</a>
+          <a href="#galeri" class="block hover:text-white/80 transition-colors">Galeri</a>
+          <a href="#faq" class="block hover:text-white/80 transition-colors">FAQ</a>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <div class="text-xs text-white/30 font-medium uppercase tracking-wider mb-4">Kontak</div>
+        <div class="space-y-2.5 text-sm text-white/50">
+          <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7b131e1717143b150e081a150f1a091a111a171a1555121f">[email&#160;protected]</a></p>
+          <p>+62 812-3456-7890</p>
+          <p>Instagram: @nusantarajalan</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="border-t border-white/8 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
+      <p class="text-xs text-white/25">© 2025 Nusantara Jalan. Konsep demo untuk keperluan portofolio.</p>
+      <p class="text-xs text-white/20 italic">Dibuat dengan ❤ · Bukan entitas bisnis nyata</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // ─── Navbar: always glass, elevate shadow on scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar.style.boxShadow = '0 2px 20px rgba(30,50,60,0.08)';
+    } else {
+      navbar.style.boxShadow = 'none';
+    }
+  });
+
+  // ─── Mobile menu toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const bar1 = document.getElementById('bar1');
+  const bar2 = document.getElementById('bar2');
+  const bar3 = document.getElementById('bar3');
+  let menuOpen = false;
+
+  menuBtn.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('open', menuOpen);
+    bar1.style.transform = menuOpen ? 'rotate(45deg) translate(4px, 4px)' : '';
+    bar2.style.opacity = menuOpen ? '0' : '1';
+    bar3.style.transform = menuOpen ? 'rotate(-45deg) translate(4px, -4px)' : '';
+    bar3.style.width = menuOpen ? '20px' : '';
+  });
+
+  // Close mobile menu on link click
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      menuOpen = false;
+      mobileMenu.classList.remove('open');
+      bar1.style.transform = '';
+      bar2.style.opacity = '1';
+      bar3.style.transform = '';
+    });
+  });
+
+  // ─── Scroll reveal (opt-in: content visible by default, animation is enhancement)
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    reveals.forEach(el => el.classList.add('will-animate'));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+    reveals.forEach(el => observer.observe(el));
+    // Safety net: reveal all after 2s if observer stalls
+    setTimeout(() => { reveals.forEach(el => el.classList.add('visible')); }, 2000);
+  }
+
+  // ─── Hero parallax (subtle)
+  const heroImg = document.getElementById('hero-img');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y < window.innerHeight && heroImg) {
+      heroImg.style.transform = `scale(1.08) translateY(${y * 0.15}px)`;
+    }
+  }, { passive: true });
+
+  // ─── FAQ smooth open/close
+  document.querySelectorAll('.faq-item details').forEach(details => {
+    details.addEventListener('toggle', () => {
+      const icon = details.querySelector('.faq-icon');
+      if (details.open) {
+        icon.textContent = '×';
+        icon.style.transform = 'rotate(0deg)';
+        icon.style.fontWeight = '300';
+        icon.style.fontSize = '1.2rem';
+      } else {
+        icon.textContent = '+';
+        icon.style.transform = '';
+        icon.style.fontSize = '';
+      }
+    });
+  });
+
+  // ─── Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      const el = document.querySelector(id);
+      if (el) {
+        e.preventDefault();
+        const offset = 72;
+        const top = el.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
